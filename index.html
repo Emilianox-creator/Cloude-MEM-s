@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Flexbox Pricing Table</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Sono", sans-serif;
+        background-color: black;
+      }
+
+      .logo{
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px;
+      }
+
+
+      .logo > *{
+        border-radius: 7%;
+        height: 350px;
+        width: 500px;
+      }
+      
+      .pricing-container{
+        flex: 1;
+        display: flex;
+        gap: 25px;
+        justify-content:center;
+        flex-wrap: wrap;
+      }
+
+      .plan-title,.plan-price{
+        font-weight: bold;
+        padding: 5px;
+      }
+      .plan-title{
+        font-size: 1.5rem;
+        animation: colorChange 2s infinite;
+      }
+      .plan-price{
+        font-size: 2rem;
+      }
+
+      .pricing-plan{
+        flex-basis: 300px;
+        background-color: lightgray;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .plan-features{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .plan-button{
+        background: linear-gradient(90deg, #f97316, gold, orange , #f97316);
+        animation: gradientMove 3s infinite linear;
+        background-size: 300%;
+        color:white;
+        border-radius: 10px;
+        border: 0;
+        margin: 20px;
+        padding: 5px;
+        font-style:italic;
+      }
+      .plan-button a{
+        text-decoration: none;
+        color: white;
+      }
+
+      @keyframes gradientMove {
+        0%   { background-position: 0%; }
+        100% { background-position: 300%; }
+      }
+
+
+      @keyframes colorChange {
+        0%   { color: #f97316; }
+        50%  { color: goldenrod; }
+        100% { color: #f97316; }
+      }
+
+      @media (max-width: 1250px) {
+        .pricing-container {
+          flex-direction: column;
+          align-items: center; 
+        }
+
+        .pricing-plan {
+          width: 90%; 
+          max-width: 400px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .plan-price {
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .logo > * {
+          width: 90%;
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="logo"><img src="./logo.png" alt="logo-mems" ></div>
+    
+    <div class="pricing-container">
+      <div class="pricing-plan">
+        <div class="plan-title">Basic</div>
+        <div class="plan-price">$9.99/month</div>
+        <ul class="plan-features">
+          <li>✅ 10GB Storage</li>
+          <li>✅ 1 User</li>
+          <li>🚫 Support</li>
+        </ul>
+        <button class="plan-button"><a href="https://youtu.be/dQw4w9WgXcQ?si=Zd9cieeX1OuFqt4V">Sign Up</a></button>
+      </div>
+      <div class="pricing-plan">
+        <div class="plan-title">Standard</div>
+        <div class="plan-price">$19.99/month</div>
+        <ul class="plan-features">
+          <li>✅ 50GB Storage</li>
+          <li>✅ 5 Users</li>
+          <li>✅ Phone &amp; Email Support</li>
+        </ul>
+        <button class="plan-button"><a href="https://youtu.be/dQw4w9WgXcQ?si=Zd9cieeX1OuFqt4V">Sign Up</a></button>
+      </div>
+      <div class="pricing-plan">
+        <div class="plan-title">Premium</div>
+        <div class="plan-price">$49.99/month</div>
+        <ul class="plan-features">
+          <li>✅ 100GB Storage</li>
+          <li>✅ 10 Users</li>
+          <li>✅ 24/7 Support</li>
+        </ul>
+        <button class="plan-button"><a href="https://youtu.be/dQw4w9WgXcQ?si=Zd9cieeX1OuFqt4V">Sign Up</a></button>
+      </div>
+    </div>
+  </body>
+</html>
